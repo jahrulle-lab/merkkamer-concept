@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>De Merkkamer webshop</title>
+<meta name="claude:search" content="Clickable concept of a Dutch clothing webshop for De Merkkamer's own label, in black and gold. Visitors filter caps, sets and jackets, open a product, choose colour and size and fill a cart. A second view is the shop dashboard, where the owner adds products and each one goes live only after approval.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#101010;--up:#1b1a18;--ink:#f4efe4;--dim:#b5ad9c;--gold:#d9b863;--line:#3a352a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:20px}p{margin:0;max-width:62ch}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:2px}
+button{cursor:pointer;background:none;border:1px solid var(--line);padding:8px 18px}
+button:hover{border-color:var(--gold)}
+.go{background:var(--gold);border-color:var(--gold);color:#17130a;font-weight:600}.go:hover{background:#ebcf82}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+input,select{width:100%;background:#0b0b0b;border:1px solid #6b6250;padding:8px 12px}
+a{color:inherit}svg{display:block;width:100%}.dim{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.note{background:var(--gold);color:#17130a;text-align:center;padding:7px 16px;font-size:14px}
+header{position:sticky;top:0;z-index:5;background:#101010;border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:8px 26px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:20px Marcellus,Georgia,serif;letter-spacing:.09em;text-decoration:none;color:var(--gold);margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:22px}nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--gold)}
+@media(max-width:760px){nav{display:none}header button{padding:8px 12px}.logo{font-size:16px;letter-spacing:.04em}}
+</style>
+<div class="note">Conceptversie: producten, prijzen en voorraad zijn voorbeelden</div>
+<header><div class="in">
+<a class="logo" href="#winkel">DE MERKKAMER</a>
+<nav aria-label="Hoofdmenu"><a href="#collectie">Collectie</a><a href="#merk">Het merk</a><a href="#bezorgen">Bezorgen en ophalen</a></nav>
+<button id="toAdmin">Beheer</button><button id="openCart" class="go">Tas <span id="count">0</span></button>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2dc9a"/><stop offset=".5" stop-color="#b8934a"/><stop offset="1" stop-color="#e6c777"/></linearGradient>
+<linearGradient id="sh" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+<g id="dm" fill="none" stroke="url(#g)" stroke-width="2.4"><path d="M7 1h8q12 3 12 15t-12 15H7zM1 27V6l15 15L31 6v21"/></g>
+</defs></svg>
+
+<main id="shop">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(680px,82vh);border-bottom:1px solid var(--line)}
+.say{padding:48px 32px 48px max(5vw,16px);align-self:center;display:grid;gap:22px;justify-items:start}
+.say img{mix-blend-mode:lighten;width:118px;margin:-8px 0 -4px -10px}.say h1{font-size:clamp(38px,5vw,64px)}
+.room{background:linear-gradient(#3a2414,#241509);display:grid;align-items:end;overflow:hidden}
+.room svg{height:100%;min-height:380px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.room{order:-1}.room svg{min-height:0;height:330px}.say{padding:30px 16px 40px}.say img{display:none}}
+</style>
+<section class="hero" id="winkel">
+<div class="say"><img src="monogram.jpg" alt="DM-monogram van De Merkkamer"><h1>Jouw stijl. Jouw klasse. Jouw keuze.</h1>
+<p class="dim">Caps, setjes en jassen van ons eigen label, met het DM-monogram in goud.</p>
+<button class="go" data-jump="collectie">Bekijk de collectie</button></div>
+<div class="room"><svg id="room" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gouden kledingrek met een hoodie, een gewatteerde jas en een shirt, met caps op de plank erboven"></svg></div>
+</section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-bottom:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips [aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:30px 18px}
+.card{padding:0;border:0;text-align:left;display:block}
+.pic{background:#2a1a0e;padding:26px;transition:background .25s}.card:hover .pic{background:#4a2d17}.pic svg{height:230px}
+.row{display:flex;justify-content:space-between;gap:12px;padding-top:12px}.row b{color:var(--gold);font-weight:600;white-space:nowrap}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}.pic{padding:12px}.pic svg{height:150px}.row{display:block}.card h3{font-size:17px}}
+</style>
+<section class="band" id="collectie"><div class="in">
+<div class="top"><h2>De collectie</h2><div class="chips" id="chips"></div></div>
+<div class="grid" id="grid"></div></div></section>
+
+<style>
+#merk{position:relative;background:#0b0a09;overflow:hidden}#merk .in{position:relative}#merk .drape{position:absolute;inset:0;width:100%;height:100%;max-width:none}#merk img{width:min(340px,70%);margin:auto;display:block;mix-blend-mode:lighten}#merk h2{color:var(--gold)}
+#merk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,6vw,90px);align-items:center}
+#merk svg{max-width:360px;margin:auto}#merk p{font-size:18px;margin-top:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,80px)}.two h2{margin-bottom:14px;font-size:32px}
+footer{border-top:1px solid var(--line);padding:30px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+@media(max-width:640px){#merk{padding-bottom:100px}#merk .in,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="merk"><svg class="drape" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="l1" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#4a4540"/><stop offset=".45" stop-color="#1c1a18"/><stop offset="1" stop-color="#080807"/></linearGradient><linearGradient id="l2" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#393530"/><stop offset=".5" stop-color="#121110"/><stop offset="1" stop-color="#080807"/></linearGradient></defs><path d="M0 0H1200V500H0Z" fill="#0e0d0c"/><path d="M0 60C260 0 380 190 700 110S1050 0 1200 30V500H0Z" fill="url(#l1)"/><path d="M0 210C240 130 460 330 760 230S1080 110 1200 140V500H0Z" fill="url(#l2)"/><path d="M0 446C300 416 520 486 820 460S1100 426 1200 434V500H0Z" fill="url(#l1)"/><path d="M0 452C300 422 520 492 820 466S1100 432 1200 440" fill="none" stroke="#d9b863" stroke-width="2" stroke-dasharray="9 5" vector-effect="non-scaling-stroke"/></svg><div class="in">
+<img src="monogram.jpg" alt="">
+<div><h2>Eén merk, en dat is het onze</h2><p>Alles in De Merkkamer draagt ons eigen monogram of is merkloos. Je koopt hier geen logo van een ander, maar een stuk dat bij ons vandaan komt.</p></div>
+</div></section>
+<section class="band" id="bezorgen"><div class="in two">
+<div><h2>Verzenden</h2><p class="dim">We sturen je bestelling naar je huisadres. De verzendkosten zie je voordat je betaalt.</p></div>
+<div><h2>Ophalen</h2><p class="dim">Liever zelf langskomen? Kies ophalen bij het afrekenen, dan spreken we samen een moment af.</p></div>
+</div></section>
+<footer><div class="in"><span>De Merkkamer, fashion en lifestyle</span><span class="dim">TikTok en Snapchat: @demerkkamer</span></div></footer>
+</main>
+
+<main id="admin" hidden>
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:28px 0 40px}
+.stats div{padding:18px 12px 18px 0}.stats b{display:block;font:clamp(30px,5vw,46px)/1.1 Marcellus,serif;color:var(--gold)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,64px)}
+form{display:grid;gap:14px;align-content:start}label{display:grid;gap:5px;font-weight:500}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item svg{height:56px}.item .act{display:flex;flex-wrap:wrap;gap:8px;justify-content:end}.wait{color:var(--gold)}
+#msg{min-height:1.5em;color:var(--gold)}
+@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:44px minmax(0,1fr)}.item .act{grid-column:2;justify-content:start}}
+</style>
+<section class="band"><div class="in">
+<div class="top" style="margin:0"><h2>Beheer</h2><div class="chips" id="roles"><button data-role="owner">Winkeleigenaar</button><button data-role="check">Controle</button></div></div>
+<p class="dim" id="roleText" style="margin-top:12px"></p>
+<div class="stats" id="stats"></div>
+<div class="work">
+<form id="add"><h3>Product toevoegen</h3>
+<label>Naam<input id="pName" required maxlength="50" placeholder="Bijvoorbeeld DM Hoodie"></label>
+<label>Soort<select id="pType"></select></label>
+<label>Kleur<select id="pColor"></select></label>
+<label>Prijs in euro<input id="pPrice" type="number" min="1" step="0.01" required></label>
+<label>Merk<select id="pBrand"><option value="own">De Merkkamer (eigen label)</option><option value="none">Merkloos</option></select></label>
+<button class="go">Indienen ter controle</button><p id="msg" role="status"></p></form>
+<div><h3>Producten</h3><div id="list"></div></div>
+</div></div></section>
+</main>
+
+<style>
+dialog{color:var(--ink);background:var(--up);border:1px solid var(--line);padding:0;width:min(860px,calc(100% - 24px));max-height:90vh}
+dialog::backdrop{background:#000b}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pd .pic{display:grid;align-items:center}.pd .pic svg{height:min(380px,34vh)}
+.pd>div:last-child{padding:28px;display:grid;gap:16px;align-content:start}
+.sw{width:44px;padding:0;border-radius:50%}.sw[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:3px}
+#cart{margin:0 0 0 auto;height:100%;max-height:none;width:min(430px,100%)}#cart>div{padding:24px;display:grid;gap:18px}
+@media(max-width:600px){.pd{grid-template-columns:minmax(0,1fr)}.pd>div:last-child{padding:20px}}
+</style>
+<dialog id="prod" aria-label="Product"></dialog>
+<dialog id="cart" aria-label="Winkeltas"><div id="cartIn"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),
+eur=n=>n.toLocaleString('nl-NL',{style:'currency',currency:'EUR'});
+const C={zwart:'#24221f',zand:'#c9b48c',bordeaux:'#6e1f2b',wit:'#ece7db',nacht:'#26344f'};
+const T={cap:'Caps',set:'Setjes',jas:'Jassen',hoodie:'Hoodies',shirt:'Shirts'};
+const dm=(x,y,s)=>`<use href="#dm" transform="translate(${x} ${y}) scale(${s})"/>`;
+const f=(d,c)=>`<path d="${d}" fill="${c}"/><path d="${d}" fill="url(#sh)"/>`;
+const ln=(d,o=.4,w=2)=>`<path d="${d}" fill="none" stroke="#000" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round"/>`;
+const A={
+ hoodie:c=>f('M62 46 Q28 54 20 96 L8 178 Q18 188 34 184 L50 116 V204 Q100 214 150 204 V116 L166 184 Q182 188 192 178 L180 96 Q172 54 138 46Z',c)+f('M62 50 Q64 10 100 8 Q136 10 138 50 Q118 72 100 72 Q82 72 62 50Z',c)+'<path d="M76 46 Q80 22 100 21 Q120 22 124 46 Q112 58 100 58 Q88 58 76 46Z" fill="#000" fill-opacity=".5"/>'+ln('M68 192 L78 150 H122 L132 192M50 194 Q100 204 150 194M50 116 L54 88M150 116 L146 88')+'<path d="M90 60 V98M110 60 V94" stroke="url(#g)" stroke-width="2.5"/>'+dm(86,106,.9),
+ jas:c=>f('M66 34 Q28 42 20 84 L10 176 Q22 188 40 180 L50 108 V200 Q100 212 150 200 V108 L160 180 Q178 188 190 176 L180 84 Q172 42 134 34Z',c)+f('M70 38 Q70 12 78 10 Q100 4 122 10 Q130 12 130 38 Q100 52 70 38Z',c)+ln('M50 74 Q75 84 100 76 Q125 84 150 74M50 106 Q75 116 100 108 Q125 116 150 106M50 138 Q75 148 100 140 Q125 148 150 138M50 170 Q75 180 100 172 Q125 180 150 170M18 104 Q34 114 50 108M14 138 Q30 148 45 142M182 104 Q166 114 150 108M186 138 Q170 148 155 142',.42,3)+'<path d="M100 14 V206" stroke="url(#g)" stroke-width="3"/>'+dm(116,52,.62),
+ shirt:c=>f('M70 28 L26 50 L8 98 L40 112 L50 92 V204 Q100 212 150 204 V92 L160 112 L192 98 L174 50 L130 28 Q100 54 70 28Z',c)+ln('M66 32 Q100 64 134 32M50 92 L54 74M150 92 L146 74')+dm(82,86,1.12),
+ cap:c=>f('M34 128 Q34 52 102 50 Q166 52 168 126 Q100 108 34 128Z',c)+f('M34 128 Q100 104 168 126 Q194 140 190 154 Q110 128 26 156 Q20 140 34 128Z',c)+ln('M102 50 Q74 74 72 116M102 50 Q134 74 136 116M36 138 Q104 116 182 142')+`<circle cx="102" cy="50" r="4" fill="${c}"/>`+dm(82,70,1.2),
+ set:c=>`<g transform="translate(70 62) scale(.72)">${f('M42 10 H158 L172 206 H122 L102 80 L78 206 H28Z',c)+ln('M42 24 H158M100 24 V80M30 194 H80M122 194 H170')}</g><g transform="translate(-4 0) scale(.82)">${A.hoodie(c)}</g>`};
+const art=p=>`<svg viewBox="0 0 200 220" role="img" aria-label="Tekening van ${esc(p.name)}">${A[p.type](C[p.color])}</svg>`;
+const start=[['DM Cap','cap','zwart',29.95],['Kamer Puffer','jas','zwart',129.95],['DM Setje','set','zand',89.95],['DM Hoodie','hoodie','bordeaux',59.95],['Monogram Shirt','shirt','wit',34.95],['Kamer Puffer kort','jas','zand',119.95],['DM Cap nacht','cap','nacht',29.95],['DM Setje zwart','set','zwart',89.95]]
+ .map((a,i)=>({id:i+1,name:a[0],type:a[1],color:a[2],price:a[3],brand:'own',ok:true}));
+start.push({id:9,name:'Basic Hoodie',type:'hoodie',color:'nacht',price:49.95,brand:'none',ok:false});
+let S={P:start,cart:[],cat:'all',role:'owner',admin:false};
+const names=/dior|chanel|moncler|prada|gucci|vuitton|\blv\b|balenciaga|versace|herm[eè]s|burberry|fendi|nike|jordan|adidas|stone island|off.?white|supreme|yeezy|replica|1\s*[:op]+\s*1/i;
+
+const hang=(k,c,x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M100 14 V-14 Q100 -28 110 -26" fill="none" stroke="url(#g)" stroke-width="4"/>${A[k](C[c])}</g>`;
+$('room').innerHTML=`<path d="M0 0H720V470H0Z" fill="#4a2b16"/><path d="M0 0H250L150 470H0Z" fill="#5d381d"/><path d="M0 470H720V600H0Z" fill="#1d1008"/>
+<path d="M60 128H660V142H60Z" fill="#23130a"/><g transform="translate(120 12) scale(.8)">${A.cap(C.zwart)}</g><g transform="translate(300 12) scale(.8)">${A.cap(C.zand)}</g><g transform="translate(480 12) scale(.8)">${A.cap(C.bordeaux)}</g>
+<ellipse cx="360" cy="560" rx="330" ry="20" fill="#000" opacity=".45"/><path d="M50 196H670M72 196V560M648 196V560" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/>
+${hang('hoodie','bordeaux',72,226,1.2,-1)}${hang('shirt','wit',420,226,1.2,1)}${hang('jas','zwart',218,226,1.42,0)}`;
+
+const chip=(k,l,on,a)=>`<button data-${a}="${k}" aria-pressed="${on}">${l}</button>`;
+function draw(){
+ const live=S.P.filter(p=>p.ok);
+ $('chips').innerHTML=chip('all','Alles',S.cat=='all','cat')+Object.keys(T).map(k=>chip(k,T[k],S.cat==k,'cat')).join('');
+ $('grid').innerHTML=live.filter(p=>S.cat=='all'||p.type==S.cat).map(p=>`<button class="card" data-p="${p.id}"><div class="pic">${art(p)}</div><div class="row"><h3>${esc(p.name)}</h3><b>${eur(p.price)}</b></div><span class="dim">1 model • ${Object.keys(C).length} kleuren</span></button>`).join('')||'<p class="dim">Hier staat nog niets. Kies een andere categorie.</p>';
+ $('count').textContent=S.cart.reduce((a,c)=>a+c.n,0);
+ $('shop').hidden=S.admin;$('admin').hidden=!S.admin;$('toAdmin').textContent=S.admin?'Winkel':'Beheer';
+ document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role==S.role));
+ $('roleText').textContent=S.role=='owner'?'Je voegt zelf producten toe. Ze komen in de winkel zodra ze zijn goedgekeurd.':'Je keurt nieuwe producten goed en kunt elk product direct offline halen.';
+ $('stats').innerHTML=[[live.length,'online'],[S.P.length-live.length,'wacht op controle'],[0,'bestellingen']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+ $('list').innerHTML=[...S.P].sort((a,b)=>a.ok-b.ok||b.id-a.id).map(p=>`<div class="item">${art(p)}<div>${esc(p.name)}<br><span class="${p.ok?'dim':'wait'}">${eur(p.price)}, ${p.ok?'online':'wacht op controle'}</span></div><div class="act">${S.role=='check'?`<button data-ok="${p.id}">${p.ok?'Offline halen':'Goedkeuren'}</button>`:''}<button data-del="${p.id}" aria-label="${esc(p.name)} verwijderen">Verwijderen</button></div></div>`).join('');
+}
+let cur,col,size;
+function product(){
+ const sizes=cur.type=='cap'?['One size']:['S','M','L','XL'];
+ $('prod').innerHTML=`<div class="pd"><div class="pic">${art({...cur,color:col})}</div><div><h2>${esc(cur.name)}</h2><b style="font-size:22px;color:var(--gold)">${eur(cur.price)}</b><p class="dim">${cur.brand=='own'?'Eigen label, met het DM-monogram.':'Merkloos.'}</p>
+ <div>Kleur: ${col}<div class="chips" style="margin-top:10px;gap:14px">${Object.keys(C).map(k=>`<button class="sw" data-col="${k}" aria-label="${k}" aria-pressed="${k==col}" style="background:${C[k]}"></button>`).join('')}</div></div>
+ <div>Maat<div class="chips" style="margin-top:8px">${sizes.map(k=>chip(k,k,k==size,'size')).join('')}</div></div>
+ <button class="go" data-add>In je tas</button><button data-close>Verder kijken</button></div></div>`;
+}
+function cart(){
+ const sum=S.cart.reduce((a,c)=>a+c.n*c.price,0);
+ $('cartIn').innerHTML=`<div class="top" style="margin:0"><h2>Je tas</h2><button data-close>Sluiten</button></div>`+(S.cart.length?S.cart.map((c,i)=>`<div class="item">${art(c)}<div>${esc(c.name)}<br><span class="dim">${c.color}, ${c.size}, ${c.n}x</span></div><div class="act"><button data-min="${i}" aria-label="Eén minder">−</button><button data-plus="${i}" aria-label="Eén meer">+</button></div></div>`).join('')+`<div class="row"><h3>Totaal</h3><b>${eur(sum)}</b></div><button class="go" data-pay>Afrekenen</button><p id="pay" class="dim" role="status"></p>`:'<p class="dim">Je tas is nog leeg.</p>');
+}
+$('pType').innerHTML=Object.keys(T).map(k=>`<option value="${k}">${T[k]}</option>`).join('');
+$('pColor').innerHTML=Object.keys(C).map(k=>`<option>${k}</option>`).join('');
+const show=a=>{S.admin=a;draw();scrollTo(0,0)};
+$('toAdmin').onclick=()=>show(!S.admin);
+$('openCart').onclick=()=>{cart();$('cart').showModal()};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('header a');if(a&&S.admin){show(false)}
+ if(e.target.matches('dialog'))e.target.close();
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.jump)$(d.jump).scrollIntoView();
+ if(d.cat){S.cat=d.cat;draw()}
+ if(d.role){S.role=d.role;draw()}
+ if(d.p){cur=S.P.find(p=>p.id==d.p);col=cur.color;size=cur.type=='cap'?'One size':'M';product();$('prod').showModal()}
+ if(d.col){col=d.col;product()}if(d.size){size=d.size;product()}
+ if('add'in d){const o=S.cart.find(c=>c.id==cur.id&&c.color==col&&c.size==size);o?o.n++:S.cart.push({...cur,color:col,size,n:1});draw();$('prod').close();cart();$('cart').showModal()}
+ if('close'in d)b.closest('dialog').close();
+ if(d.plus){S.cart[d.plus].n++;cart();draw()}
+ if(d.min){--S.cart[d.min].n||S.cart.splice(d.min,1);cart();draw()}
+ if('pay'in d)$('pay').textContent='In dit concept kun je nog niet betalen. In de echte winkel ga je hier naar iDEAL via Mollie.';
+ if(d.ok){const p=S.P.find(p=>p.id==d.ok);p.ok=!p.ok;if(!p.ok)S.cart=S.cart.filter(c=>c.id!=p.id);draw()}
+ if(d.del){S.P=S.P.filter(p=>p.id!=d.del);S.cart=S.cart.filter(c=>c.id!=d.del);draw()}
+});
+$('add').onsubmit=e=>{e.preventDefault();const n=$('pName').value.trim();
+ if(!n)return;
+ if(names.test(n)){$('msg').textContent='Dit product kan niet worden ingediend. In deze winkel staan alleen eigen label en merkloze kleding.';return}
+ S.P.push({id:Math.max(0,...S.P.map(p=>p.id))+1,name:n,type:$('pType').value,color:$('pColor').value,price:+$('pPrice').value,brand:$('pBrand').value,ok:false});
+ e.target.reset();$('msg').textContent=`${n} is ingediend en wacht op controle.`;draw()};
+const F=['pName','pType','pColor','pPrice','pBrand'],H=window.claude?.hot;
+H?.snapshot?.(()=>({S,F:F.map(i=>$(i).value)}));
+const boot=d=>{if(d?.S){S=d.S;F.forEach((i,k)=>$(i).value=d.F[k])}draw()};
+H?.ready?H.ready(boot):boot(H?.data);
+}
+</script>
+</body>
+</html>
